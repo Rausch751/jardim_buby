@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para a Buby</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="jardim" aria-label="Jardim de lírios à noite, com um laguinho e patinhos"></canvas>
+
+  <div class="tela" id="telaInicio">
+    <div class="nome">Para a Buby</div>
+    <div class="toque"><button type="button" class="clique">✨ Clique aqui ✨</button></div>
+  </div>
+
+  <div class="tela escondida" id="telaTexto">
+    <p id="frase"></p>
+    </div>
+
+  <div class="mensagem" id="mensagem">
+    <h1>Buby,</h1>
+    <p>você é uma pessoa muito especial e incrível, daquelas que deixam os dias mais leves só por existirem.</p>
+    <p>Que você nunca esqueça o quanto o seu jeito é bonito e o quanto faz bem ter você por perto.</p>
+    <p>Este jardim é seu. Sempre que quiser respirar um pouco, se tranquilizar ou só ver os patinhos nadando, pode voltar. Os lírios se abrirão para você outra vez. 🐥</p>
+    <button type="button" class="fechar" id="fechar">ver o jardim 🌸</button>
+  </div>
+
+  <div class="recado" id="recado" aria-live="polite"></div>
+  <div class="dica" id="dica">toque nas flores 🌸</div>
+
+  <button type="button" class="reler" id="reler">💌 ler a mensagem</button>
+
+  <button class="botao-musica" id="botaoMusica">🎵 Tocar música</button>
+  <audio id="musica" src="musica.mp3" loop playsinline preload="auto"></audio>
+
+  <script src="script.js" onerror="document.querySelector('.clique').textContent = 'Faltou o arquivo script.js nesta pasta'"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0a24;
+  font-family: Georgia, 'Times New Roman', serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#jardim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 3.5s ease;
+}
+#jardim.visivel { opacity: 1; }
+
+/* ---------- Telas de abertura ---------- */
+.tela {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 32px;
+  text-align: center;
+  color: #ffe3ee;
+  background: radial-gradient(circle at 50% 45%, #2a1745, #07061a 75%);
+  transition: opacity 1.4s ease, visibility 1.4s;
+  cursor: pointer;
+}
+.tela.escondida { opacity: 0; visibility: hidden; pointer-events: none; }
+
+#telaInicio { z-index: 30; }
+#telaInicio .nome { font-size: 2.6rem; font-style: italic; text-shadow: 0 0 22px #ff8fbc; }
+#telaInicio .toque { font-size: 1rem; letter-spacing: 1px; animation: pulsar 2.2s ease-in-out infinite; }
+
+#telaTexto { z-index: 20; }
+#telaTexto p {
+  max-width: 460px;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.6s ease, transform 1.6s ease;
+}
+#telaTexto p.visivel { opacity: 1; transform: none; }
+#telaTexto small { position: absolute; bottom: 28px; opacity: .5; font-size: .8rem; }
+
+.clique { font: inherit; color: inherit; background: transparent; cursor: pointer; display: inline-block; padding: 13px 28px; border: 1px solid #ff9fc6; border-radius: 30px; box-shadow: 0 0 22px rgba(255,143,188,.55); }
+#telaTexto p { white-space: pre-line; font-style: italic; }
+@keyframes pulsar { 50% { opacity: .35; } }
+
+/* ---------- Mensagem sobre o jardim ---------- */
+.mensagem {
+  position: fixed;
+  z-index: 10;
+  top: max(76px, 9vh);
+  left: 50%;
+  width: min(88%, 440px);
+  padding: 16px 20px;
+  text-align: center;
+  color: #fff;
+  background: rgba(20, 12, 45, .45);
+  border: 1px solid rgba(255, 205, 224, .28);
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: opacity 2s ease, transform 2s ease;
+  pointer-events: none;
+}
+.mensagem.visivel { opacity: 1; transform: translate(-50%, 0); }
+.mensagem h1 {
+  font-size: 1.7rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #ffd3e4;
+  margin-bottom: 6px;
+}
+.mensagem p { font-size: 1rem; line-height: 1.55; }
+
+/* ---------- Botão de música ---------- */
+.botao-musica {
+  position: fixed;
+  z-index: 15;
+  top: 18px;
+  right: 16px;
+  display: none;
+  padding: 9px 15px;
+  font: inherit;
+  font-size: .85rem;
+  color: #ffd9e8;
+  background: rgba(255, 179, 217, .16);
+  border: 1px solid rgba(255, 179, 217, .45);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.mensagem p + p { margin-top: 9px; }
+.mensagem .enfeite { margin-top: 10px; font-size: .85rem; }
+@media (max-width: 600px) { .mensagem p { font-size: .93rem; line-height: 1.5; } }
+#telaTexto.transparente { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 3s ease, visibility 3s; }
+
+/* ---------- Recados das flores ---------- */
+.recado, .dica {
+  position: fixed;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.recado {
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 15px;
+  font-size: .9rem;
+  font-style: italic;
+  text-align: center;
+  color: #4a1738;
+  background: rgba(255, 232, 242, .95);
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(255, 143, 188, .35);
+  transform: translate(-50%, -100%);
+}
+.dica {
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: .8rem;
+  color: #fff;
+  background: rgba(20, 12, 45, .6);
+  padding: 5px 13px;
+  border-radius: 14px;
+}
+.recado.visivel, .dica.visivel { opacity: 1; }
+
+/* ---------- Fechar e reler a mensagem ---------- */
+.mensagem.visivel { pointer-events: auto; }
+.mensagem:not(.visivel) { visibility: hidden; transition: opacity .8s ease, transform .8s ease, visibility .8s; }
+.fechar, .reler {
+  font: inherit;
+  font-size: .85rem;
+  color: #ffe3ee;
+  background: rgba(40, 20, 65, .75);
+  border: 1px solid rgba(255, 179, 217, .5);
+  border-radius: 20px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+.fechar { margin-top: 12px; }
+.reler { position: fixed; z-index: 15; top: 18px; left: 16px; display: none; }
+
+/* telas baixas */
+@media (max-height: 700px) {
+  .mensagem { top: 64px; width: min(92%, 440px); padding: 12px 16px; max-height: calc(100% - 76px); overflow-y: auto; }
+  .mensagem h1 { font-size: 1.35rem; }
+  .mensagem p { font-size: .86rem; line-height: 1.42; }
+  .mensagem p + p { margin-top: 6px; }
+  .fechar { margin-top: 8px; padding: 5px 14px; }
+}
+/* celular deitado */
+@media (max-height: 500px) {
+  .mensagem { top: 56px; width: min(92%, 560px); padding: 8px 16px; max-height: calc(100% - 64px); }
+  .mensagem p { font-size: .82rem; }
+  .botao-musica, .reler { top: 10px; }
+  #telaTexto p { font-size: .9rem; line-height: 1.45; }
+}
+@media (max-width: 340px) { #telaTexto { padding: 20px; } #telaTexto p { font-size: 1rem; } }
+
+/* botão de música disponível desde a primeira tela */
+.botao-musica { display: block; z-index: 35; }
